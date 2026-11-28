@@ -18,14 +18,12 @@
 #include <util/time.h>
 
 #include <algorithm>
-#include <compare>
 #include <cstring>
 #include <functional>
 #include <map>
 #include <memory>
 #include <optional>
 #include <span>
-#include <utility>
 #include <vector>
 
 namespace {

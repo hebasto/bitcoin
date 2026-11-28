@@ -9,7 +9,6 @@
 #include <util/fs.h>
 #include <util/time.h>
 
-#include <compare>
 #include <fstream>
 #include <functional>
 #include <iostream>

@@ -12,7 +12,6 @@
 #include <array>
 #include <atomic>
 #include <chrono>
-#include <compare>
 #include <optional>
 #include <string>
 #include <string_view>

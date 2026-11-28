@@ -50,7 +50,6 @@
 #endif
 
 #include <atomic>
-#include <compare>
 #include <cstdint>
 #include <map>
 #include <memory>

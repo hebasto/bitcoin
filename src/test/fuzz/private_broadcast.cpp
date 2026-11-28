@@ -15,7 +15,6 @@
 #include <util/check.h>
 
 #include <algorithm>
-#include <compare>
 #include <functional>
 #include <memory>
 #include <optional>

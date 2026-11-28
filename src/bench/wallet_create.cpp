@@ -5,7 +5,6 @@
 #include <bench/bench.h>
 #include <random.h>
 #include <test/util/setup_common.h>
-#include <uint256.h>
 #include <util/check.h>
 #include <util/fs.h>
 #include <util/translation.h>

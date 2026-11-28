@@ -13,7 +13,6 @@
 #include <util/time.h>
 #include <util/vector.h>
 
-#include <compare>
 #include <string>
 #include <utility>
 

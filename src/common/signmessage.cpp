@@ -14,7 +14,6 @@
 #include <util/check.h>
 #include <util/strencodings.h>
 
-#include <optional>
 #include <span>
 #include <string>
 #include <variant>

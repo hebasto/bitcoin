@@ -15,7 +15,6 @@
 #include <sync.h>
 #include <uint256.h>
 
-#include <compare>
 #include <cstdint>
 #include <functional>
 #include <map>

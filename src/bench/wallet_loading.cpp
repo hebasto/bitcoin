@@ -7,7 +7,6 @@
 #include <consensus/amount.h>
 #include <outputtype.h>
 #include <primitives/transaction.h>
-#include <script/script.h>
 #include <test/util/setup_common.h>
 #include <util/check.h>
 #include <util/translation.h>

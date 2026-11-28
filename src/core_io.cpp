@@ -19,7 +19,6 @@
 #include <script/script.h>
 #include <script/signingprovider.h>
 #include <script/solver.h>
-#include <serialize.h>
 #include <streams.h>
 #include <tinyformat.h>
 #include <uint256.h>
@@ -32,12 +31,10 @@
 #include <util/translation.h>
 
 #include <algorithm>
-#include <compare>
 #include <cstdint>
 #include <exception>
 #include <functional>
 #include <map>
-#include <memory>
 #include <optional>
 #include <span>
 #include <stdexcept>

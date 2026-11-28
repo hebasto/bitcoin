@@ -28,7 +28,6 @@
 #include <util/log.h>
 #include <validation.h>
 
-#include <compare>
 #include <limits>
 #include <string>
 #include <utility>

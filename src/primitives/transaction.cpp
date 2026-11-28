@@ -10,7 +10,6 @@
 #include <hash.h>
 #include <primitives/transaction_identifier.h>
 #include <script/script.h>
-#include <serialize.h>
 #include <tinyformat.h>
 
 #include <algorithm>

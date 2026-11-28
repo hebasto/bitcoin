@@ -24,8 +24,6 @@
 #include <util/result.h>
 #include <util/translation.h>
 
-#include <boost/multi_index/detail/hash_index_iterator.hpp>
-
 #include <cstddef>
 #include <cstdint>
 #include <functional>

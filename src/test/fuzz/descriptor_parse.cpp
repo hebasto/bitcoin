@@ -13,7 +13,6 @@
 #include <util/chaintype.h>
 #include <util/check.h>
 
-#include <compare>
 #include <functional>
 #include <memory>
 #include <optional>

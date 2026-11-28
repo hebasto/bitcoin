@@ -11,7 +11,6 @@
 #include <psbt.h>
 #include <rpc/request.h>
 #include <rpc/server.h>
-#include <serialize.h>
 #include <span.h>
 #include <streams.h>
 #include <test/fuzz/FuzzedDataProvider.h>
@@ -21,7 +20,6 @@
 #include <test/util/setup_common.h>
 #include <test/util/time.h>
 #include <tinyformat.h>
-#include <uint256.h>
 #include <univalue.h>
 #include <util/check.h>
 #include <util/strencodings.h>
@@ -33,7 +31,6 @@
 #include <exception>
 #include <functional>
 #include <iostream>
-#include <memory>
 #include <optional>
 #include <span>
 #include <string>

@@ -12,8 +12,6 @@
 #include <uint256.h>
 #include <util/check.h>
 
-#include <compare>
-
 unsigned int GetNextWorkRequired(const CBlockIndex* pindexLast, const CBlockHeader *pblock, const Consensus::Params& params)
 {
     assert(pindexLast != nullptr);

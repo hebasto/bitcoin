@@ -10,7 +10,6 @@
 #include <util/check.h>
 
 #include <algorithm>
-#include <compare>
 #include <cstdint>
 #include <deque>
 #include <map>

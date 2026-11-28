@@ -16,7 +16,6 @@
 #include <util/string.h>
 
 #include <cassert>
-#include <compare>
 #include <limits>
 #include <memory>
 #include <span>

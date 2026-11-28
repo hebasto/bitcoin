@@ -18,7 +18,6 @@
 
 #include <algorithm>
 #include <cassert>
-#include <compare>
 #include <cstring>
 #include <limits>
 #include <stdexcept>

@@ -36,7 +36,6 @@
 #include <cstdint>
 #include <functional>
 #include <limits>
-#include <memory>
 #include <optional>
 #include <unordered_map>
 #include <utility>

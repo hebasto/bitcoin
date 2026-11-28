@@ -9,7 +9,6 @@
 #include <consensus/validation.h>
 #include <core_memusage.h>
 #include <primitives/transaction.h>
-#include <serialize.h>
 #include <streams.h>
 #include <test/fuzz/fuzz.h>
 #include <util/chaintype.h>

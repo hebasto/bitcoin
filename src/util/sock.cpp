@@ -14,7 +14,6 @@
 #include <util/time.h>
 
 #include <algorithm>
-#include <compare>
 #include <exception>
 #include <memory>
 #include <stdexcept>

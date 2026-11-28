@@ -18,11 +18,9 @@
 #include <util/check.h>
 #include <validation.h>
 
-#include <compare>
 #include <cstddef>
 #include <functional>
 #include <iterator>
-#include <optional>
 #include <span>
 #include <vector>
 

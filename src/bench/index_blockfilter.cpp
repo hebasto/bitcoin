@@ -23,7 +23,6 @@
 #include <util/time.h>
 #include <validation.h>
 
-#include <array>
 #include <memory>
 #include <span>
 #include <vector>

@@ -4,14 +4,12 @@
 
 #include <bench/bench.h>
 #include <key.h>
-#include <pubkey.h>
 #include <random.h>
 #include <span.h>
 #include <uint256.h>
 #include <util/check.h>
 
 #include <algorithm>
-#include <span>
 
 static void EllSwiftCreate(benchmark::Bench& bench)
 {

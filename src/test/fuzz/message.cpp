@@ -7,7 +7,6 @@
 #include <common/signmessage.h>
 #include <key.h>
 #include <key_io.h>
-#include <pubkey.h>
 #include <test/fuzz/FuzzedDataProvider.h>
 #include <test/fuzz/fuzz.h>
 #include <test/fuzz/util.h>

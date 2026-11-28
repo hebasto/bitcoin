@@ -15,7 +15,6 @@
 #include <util/expected.h>
 
 #include <array>
-#include <compare>
 #include <cstdint>
 #include <cstring>
 #include <functional>

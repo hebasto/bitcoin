@@ -13,7 +13,6 @@
 #include <node/protocol_version.h>
 #include <primitives/transaction.h>
 #include <protocol.h>
-#include <serialize.h>
 #include <streams.h>
 #include <sync.h>
 #include <test/fuzz/FuzzedDataProvider.h>

@@ -12,7 +12,6 @@
 
 #include <ranges>
 #include <stack>
-#include <vector>
 
 void MockedDescriptorConverter::Init()
 {

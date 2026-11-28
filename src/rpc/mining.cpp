@@ -46,7 +46,6 @@
 #include <script/descriptor.h>
 #include <script/script.h>
 #include <script/signingprovider.h>
-#include <serialize.h>
 #include <streams.h>
 #include <sync.h>
 #include <tinyformat.h>

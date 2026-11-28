@@ -8,7 +8,6 @@
 #include <kernel/chainparams.h>
 #include <primitives/block.h>
 #include <primitives/transaction.h>
-#include <serialize.h>
 #include <streams.h>
 #include <util/check.h>
 #include <validation.h>

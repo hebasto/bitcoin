@@ -24,7 +24,6 @@
 
 #include <algorithm>
 #include <bitset>
-#include <compare>
 #include <cstddef>
 #include <cstdint>
 #include <functional>

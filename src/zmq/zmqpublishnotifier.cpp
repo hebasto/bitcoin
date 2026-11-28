@@ -9,7 +9,6 @@
 #include <netaddress.h>
 #include <netbase.h>
 #include <primitives/transaction.h>
-#include <serialize.h>
 #include <streams.h>
 #include <uint256.h>
 #include <util/check.h>

@@ -13,7 +13,6 @@
 #include <cstddef>
 #include <ios>
 #include <optional>
-#include <span>
 #include <utility>
 #include <vector>
 

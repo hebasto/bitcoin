@@ -42,7 +42,6 @@
 #include <script/sign.h>
 #include <script/signingprovider.h>
 #include <script/solver.h>
-#include <serialize.h>
 #include <streams.h>
 #include <sync.h>
 #include <tinyformat.h>
@@ -52,10 +51,8 @@
 #include <univalue.h>
 #include <util/bip32.h>
 #include <util/check.h>
-#include <util/expected.h>
 #include <util/result.h>
 #include <util/strencodings.h>
-#include <util/translation.h>
 #include <util/vector.h>
 #include <validation.h>
 

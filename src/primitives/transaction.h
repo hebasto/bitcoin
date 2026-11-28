@@ -13,7 +13,6 @@
 #include <serialize.h>
 
 #include <algorithm>
-#include <compare>
 #include <cstddef>
 #include <cstdint>
 #include <ios>

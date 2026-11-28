@@ -7,7 +7,6 @@
 #include <util/check.h>
 #include <util/feefrac.h>
 
-#include <compare>
 #include <cstdint>
 #include <span>
 #include <vector>

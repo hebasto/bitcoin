@@ -31,7 +31,6 @@
 #include <cstddef>
 #include <functional>
 #include <numeric>
-#include <set>
 #include <span>
 #include <string>
 #include <utility>

@@ -27,8 +27,6 @@
 #include <test/util/time.h>
 #include <uint256.h>
 #include <util/check.h>
-#include <util/fs.h>
-#include <util/result.h>
 #include <validation.h>
 
 #include <cstdint>

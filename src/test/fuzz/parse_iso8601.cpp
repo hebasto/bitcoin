@@ -8,7 +8,6 @@
 #include <util/time.h>
 
 #include <cstdint>
-#include <optional>
 #include <string>
 
 FUZZ_TARGET(parse_iso8601)

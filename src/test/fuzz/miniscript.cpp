@@ -11,7 +11,6 @@
 #include <hash.h>
 #include <key.h>
 #include <policy/policy.h>
-#include <prevector.h>
 #include <pubkey.h>
 #include <script/interpreter.h>
 #include <script/script.h>
@@ -30,8 +29,6 @@
 
 #include <algorithm>
 #include <array>
-#include <compare>
-#include <iterator>
 #include <map>
 #include <optional>
 #include <vector>

@@ -5,7 +5,6 @@
 #include <bench/bench.h>
 #include <coins.h>
 #include <consensus/amount.h>
-#include <consensus/validation.h>
 #include <key.h>
 #include <policy/policy.h>
 #include <primitives/transaction.h>

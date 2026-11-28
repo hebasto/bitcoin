@@ -21,7 +21,6 @@
 #include <test/util/time.h>
 #include <uint256.h>
 #include <util/check.h>
-#include <util/result.h>
 #include <validation.h>
 #include <versionbits.h>
 #include <wallet/coincontrol.h>

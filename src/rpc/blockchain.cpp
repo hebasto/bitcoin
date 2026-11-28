@@ -71,7 +71,6 @@
 #include <util/string.h>
 #include <util/syserror.h>
 #include <util/time.h>
-#include <util/translation.h>
 #include <validation.h>
 #include <validationinterface.h>
 #include <versionbits.h>
@@ -80,7 +79,6 @@
 #include <array>
 #include <atomic>
 #include <cerrno>
-#include <compare>
 #include <cstddef>
 #include <cstdint>
 #include <cstdio>
@@ -89,7 +87,6 @@
 #include <map>
 #include <memory>
 #include <optional>
-#include <ratio>
 #include <set>
 #include <span>
 #include <stdexcept>

@@ -17,7 +17,6 @@
 #include <util/check.h>
 #include <util/overflow.h>
 
-#include <compare>
 #include <cstdint>
 #include <functional>
 #include <limits>

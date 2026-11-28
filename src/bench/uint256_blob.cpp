@@ -6,7 +6,6 @@
 #include <random.h>
 #include <uint256.h>
 
-#include <compare>
 #include <cstddef>
 #include <utility>
 #include <vector>

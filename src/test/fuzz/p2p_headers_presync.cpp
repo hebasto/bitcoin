@@ -18,7 +18,6 @@
 #include <primitives/transaction.h>
 #include <protocol.h>
 #include <script/script.h>
-#include <serialize.h>
 #include <sync.h>
 #include <test/fuzz/FuzzedDataProvider.h>
 #include <test/fuzz/fuzz.h>
@@ -32,7 +31,6 @@
 #include <util/time.h>
 #include <validation.h>
 
-#include <compare>
 #include <cstddef>
 #include <cstdint>
 #include <functional>

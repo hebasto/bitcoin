@@ -22,7 +22,6 @@
 #include <util/check.h>
 #include <validation.h>
 
-#include <compare>
 #include <cstddef>
 #include <functional>
 #include <map>
@@ -31,7 +30,6 @@
 #include <set>
 #include <string>
 #include <unordered_map>
-#include <utility>
 #include <vector>
 
 const TestingSetup* g_setup;

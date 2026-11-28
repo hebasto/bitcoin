@@ -33,7 +33,6 @@
 #include <util/check.h>
 #include <util/fs.h>
 #include <util/log.h>
-#include <util/result.h>
 #include <util/signalinterrupt.h>
 #include <util/stdmutex.h>
 #include <util/string.h>

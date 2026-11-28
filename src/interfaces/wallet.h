@@ -19,7 +19,6 @@
 #include <util/ui_change_type.h>
 #include <wallet/types.h>
 
-#include <compare>
 #include <cstddef>
 #include <cstdint>
 #include <functional>

@@ -1377,7 +1377,6 @@ void doNotOptimizeAway(T const& val) {
 
 #    include <algorithm> // sort, reverse
 #    include <cmath>
-#    include <compare>
 #    include <cstdlib>   // getenv
 #    include <fstream>   // ifstream to parse proc files
 #    include <functional>

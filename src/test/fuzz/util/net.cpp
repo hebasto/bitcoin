@@ -8,7 +8,6 @@
 #include <netaddress.h>
 #include <node/protocol_version.h>
 #include <protocol.h>
-#include <serialize.h>
 #include <streams.h>
 #include <test/fuzz/FuzzedDataProvider.h>
 #include <test/fuzz/util.h>

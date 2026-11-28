@@ -9,11 +9,9 @@
 #include <consensus/validation.h>
 #include <primitives/transaction.h>
 #include <script/script.h>
-#include <serialize.h>
 
 #include <set>
 #include <string>
-#include <utility>
 #include <vector>
 
 bool CheckTransaction(const CTransaction& tx, TxValidationState& state)

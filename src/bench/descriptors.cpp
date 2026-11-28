@@ -10,7 +10,6 @@
 #include <util/check.h>
 
 #include <cstdint>
-#include <memory>
 #include <string>
 #include <string_view>
 #include <utility>

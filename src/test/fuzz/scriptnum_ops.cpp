@@ -8,7 +8,6 @@
 #include <test/fuzz/util.h>
 #include <util/check.h>
 
-#include <compare>
 #include <cstdint>
 #include <limits>
 

@@ -8,7 +8,6 @@
 #include <attributes.h>
 #include <uint256.h>
 
-#include <compare>
 #include <cstddef>
 #include <optional>
 #include <string>

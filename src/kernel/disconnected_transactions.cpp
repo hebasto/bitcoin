@@ -10,7 +10,6 @@
 #include <primitives/transaction.h>
 #include <util/hasher.h>
 
-#include <memory>
 #include <utility>
 
 // It's almost certainly a logic bug if we don't clear out queuedTx before

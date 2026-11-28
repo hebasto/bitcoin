@@ -17,7 +17,6 @@
 #include <util/time.h>
 
 #include <algorithm>
-#include <compare>
 #include <cstdint>
 #include <string>
 #include <vector>

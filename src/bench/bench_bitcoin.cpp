@@ -13,7 +13,6 @@
 #include <cstdlib>
 #include <exception>
 #include <iostream>
-#include <optional>
 #include <sstream>
 #include <string>
 #include <vector>

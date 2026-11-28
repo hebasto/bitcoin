@@ -6,7 +6,6 @@
 #include <script/interpreter.h>
 #include <script/script.h>
 #include <script/verify_flags.h>
-#include <serialize.h>
 #include <streams.h>
 #include <test/fuzz/fuzz.h>
 #include <univalue.h>

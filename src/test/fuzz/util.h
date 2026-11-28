@@ -27,7 +27,6 @@
 #include <algorithm>
 #include <array>
 #include <cerrno>
-#include <compare>
 #include <cstdint>
 #include <cstdio>
 #include <ios>

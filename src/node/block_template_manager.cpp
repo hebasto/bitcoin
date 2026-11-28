@@ -23,7 +23,6 @@
 #include <validationinterface.h>
 
 #include <algorithm>
-#include <compare>
 #include <condition_variable>
 #include <numeric>
 #include <utility>

@@ -20,7 +20,6 @@
 #include <streams.h>
 #include <tinyformat.h>
 #include <uint256.h>
-#include <util/fs.h>
 #include <validation.h>
 
 #include <cstddef>

@@ -15,7 +15,6 @@
 #include <univalue.h>
 #include <util/check.h>
 
-#include <memory>
 #include <vector>
 
 
