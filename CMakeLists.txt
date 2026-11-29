@@ -82,13 +82,16 @@ set(CLIENT_BUGREPORT "https://github.com/bitcoin/bitcoin/issues")
 #=============================
 # Language setup
 #=============================
-if(CMAKE_VERSION VERSION_LESS 4.2 AND CMAKE_SYSTEM_NAME STREQUAL "Darwin" AND NOT CMAKE_HOST_APPLE)
+if(CMAKE_SYSTEM_NAME STREQUAL "Darwin" AND NOT CMAKE_HOST_APPLE)
   # We do not use the install_name_tool when cross-compiling for macOS.
-  # However, CMake < 4.2 still searches for Apple's version of the tool,
+  # However, CMake still searches for it. CMake < 4.2 does not
+  # recognize LLVM's binary at all, and newer versions recognize
+  # only the unversioned one, so the search may fail,
   # which causes an error during configuration.
   # See:
-  # - https://gitlab.kitware.com/cmake/cmake/-/issues/27069
+  # - https://gitlab.kitware.com/cmake/cmake/-/work_items/27069
   # - https://gitlab.kitware.com/cmake/cmake/-/merge_requests/10955
+  # - https://gitlab.kitware.com/cmake/cmake/-/work_items/28341
   # So disable this tool check in further enable_language() commands.
   set(CMAKE_INSTALL_NAME_TOOL "${CMAKE_COMMAND} -E true")
 endif()
