@@ -49,9 +49,7 @@ def prepare_tests():
     content = "\n".join(lines) + "\n"
     config_path.write_text(content)
     print(content)
-    # IPC functional tests (pycapnp) are skipped here to avoid installing
-    # Cap'n Proto via Homebrew on the test runner.
-    run([sys.executable, "-m", "pip", "install", "--user", "--break-system-packages", "pyzmq"])
+    run([sys.executable, "-m", "pip", "install", "--user", "--break-system-packages", "pycapnp", "pyzmq"])
 
     dest = workspace / "unit_test_data"
     download_script_assets(dest)
