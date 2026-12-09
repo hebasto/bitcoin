@@ -4,7 +4,11 @@
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 """Test the ZMQ notification interface."""
 import os
+import platform
+import re
+import shutil
 import struct
+import subprocess
 import tempfile
 from io import BytesIO
 
@@ -42,6 +46,87 @@ except ImportError:
 
 def hash256_reversed(byte_str):
     return hash256(byte_str)[::-1]
+
+def tcp_keepalive_probe_supported():
+    """Whether tcp_keepalive_enabled() can inspect sockets on this platform."""
+    if platform.system() == "Linux":
+        return os.path.exists("/proc/net/tcp")
+    if platform.system() in ("Darwin", "FreeBSD", "NetBSD", "OpenBSD"):
+        return shutil.which("lsof") is not None
+    return False
+
+
+def linux_tcp_rows(port):
+    """Return the raw /proc/net/tcp{,6} rows that mention `port`, as a list of
+    (is_local_port, fields) tuples."""
+    rows = []
+    for path in ("/proc/net/tcp", "/proc/net/tcp6"):
+        if not os.path.exists(path):
+            continue
+        with open(path, encoding="utf8") as f:
+            next(f)  # Skip the header.
+            for line in f:
+                fields = line.split()
+                local_port = int(fields[1].rsplit(":", 1)[1], 16)
+                remote_port = int(fields[2].rsplit(":", 1)[1], 16)
+                if port in (local_port, remote_port):
+                    rows.append((local_port == port, fields))
+    return rows
+
+
+def tcp_keepalive_enabled(pid, port):
+    """Check the SO_KEEPALIVE option of the established TCP connections that
+    process `pid` holds on local port `port`.
+
+    There is no portable way to query a socket option of another process, so
+    this function relies on what each platform exposes:
+      - Linux: the timer field in /proc/net/tcp{,6}. The kernel keeps the
+        keepalive timer armed on an idle connection only if SO_KEEPALIVE is set.
+      - macOS and BSDs: the socket options reported by `lsof -T f`.
+
+    Return True or False, or None if no such connection is found or its state
+    is inconclusive at the moment, in which case the caller should retry.
+    """
+    if platform.system() == "Linux":
+        # The port can have several connections, one per subscriber. All of
+        # them are accepted from the same ZMQ_PUB socket and share its options.
+        # Timer values: 0 - no timer pending, 2 - keepalive timer pending.
+        # Other values (retransmit, zero window probe) hide the keepalive
+        # timer, so such connections are ignored.
+        timers = [
+            int(fields[5].split(":")[0], 16)
+            for is_local_port, fields in linux_tcp_rows(port)
+            if is_local_port and int(fields[3], 16) == 1  # TCP_ESTABLISHED
+        ]
+        if 2 in timers:
+            return True
+        if 0 in timers:
+            return False
+        return None
+
+    result = subprocess.run(
+        ["lsof", "-nP", "-a", "-p", str(pid), f"-iTCP:{port}", "-T", "f"],
+        capture_output=True, text=True,
+    )
+    for line in result.stdout.splitlines():
+        if f":{port}->" not in line:  # Skip the listening socket.
+            continue
+        match = re.search(r"SO=([^\s)]+)", line)
+        return match is not None and "KEEPALIVE" in match.group(1).split(",")
+    return None
+
+
+def tcp_keepalive_debug_info(pid, port):
+    """Return the raw data that tcp_keepalive_enabled() is based on."""
+    if platform.system() == "Linux":
+        rows = linux_tcp_rows(port)
+        return "\n".join(" ".join(fields) for _, fields in rows) or "(no rows in /proc/net/tcp{,6})"
+    result = subprocess.run(
+        ["lsof", "-nP", "-a", "-p", str(pid), "-iTCP", "-T", "f"],
+        capture_output=True, text=True,
+    )
+    return result.stdout + result.stderr
+
 
 class ZMQSubscriber:
     def __init__(self, socket, topic):
@@ -128,6 +213,7 @@ class ZMQTest (BitcoinTestFramework):
             self.test_reorg()
             self.test_multiple_interfaces()
             self.test_ipv6()
+            self.test_tcp_keepalive()
         finally:
             # Destroy the ZMQ context.
             self.log.debug("Destroying ZMQ context")
@@ -585,6 +671,36 @@ class ZMQTest (BitcoinTestFramework):
 
         # Should receive the same block hash
         assert_equal(self.nodes[0].getbestblockhash(), subscribers[0].receive().hex())
+
+    def test_tcp_keepalive(self):
+        if not tcp_keepalive_probe_supported():
+            self.log.info("Skipping TCP keepalive test, because sockets cannot be inspected on this platform.")
+            return
+        self.log.info("Testing that SO_KEEPALIVE is set on TCP connections")
+        port = self.zmq_port_base
+        # The successful sync-up guarantees that the node has accepted the
+        # subscriber's connection. The subscriber must be kept referenced,
+        # because pyzmq closes a socket, and thereby its connection, as soon
+        # as it is garbage collected.
+        [hashblock] = self.setup_zmq_test([("hashblock", f"tcp://127.0.0.1:{port}")], sync_blocks=False)
+
+        pid = self.nodes[0].process.pid
+        # Wait for the connection to become idle.
+        try:
+            self.wait_until(lambda: tcp_keepalive_enabled(pid, port) is not None)
+        except AssertionError:
+            raise AssertionError(
+                f"Cannot determine the SO_KEEPALIVE option for pid {pid}, port {port} (0x{port:04X}):\n"
+                f"{tcp_keepalive_debug_info(pid, port)}"
+            ) from None
+        # See doc/zmq.md: the ZMQ_TCP_KEEPALIVE option is enabled for the
+        # ZMQ_PUB socket. A libzmq build that lacks keepalive support accepts
+        # the option but never applies it to the underlying TCP socket.
+        assert_equal(tcp_keepalive_enabled(pid, port), True)
+
+        # Make sure that the inspected connection is the live one.
+        self.generatetoaddress(self.nodes[0], 1, ADDRESS_BCRT1_UNSPENDABLE, sync_fun=self.no_op)
+        assert_equal(self.nodes[0].getbestblockhash(), hashblock.receive().hex())
 
 
 if __name__ == '__main__':
